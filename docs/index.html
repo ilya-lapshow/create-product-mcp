@@ -29,12 +29,51 @@ p{margin:0 0 10px;color:var(--muted)}
 pre{margin:0 0 10px;background:#141a2b;color:#f6f7ff;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}
 button{color:var(--accent);padding:8px 12px;border:1px solid #53637b;border-radius:8px;background:#242d44;cursor:pointer;font-weight:630;font-size:14px}
 .status{color:var(--accent);font-size:14px;margin-left:8px}
+#access{margin-top:24px;padding:clamp(16px,4vw,25px);background:#202941;border:1px solid var(--line);border-radius:18px}
+#access h2{margin:0 0 8px;font-size:23px}
+#access label{display:block;font-weight:650;margin:14px 0 4px}
+#access input{width:100%;margin-bottom:10px;padding:10px 12px;border:1px solid #66728b;border-radius:8px;color:var(--ink);background:#151b30;font:inherit}
+#access form button{background:var(--accent);color:#182438;border:0}
+#access a{color:var(--accent)}
+#restart{margin-top:10px}
+#feedback:not(:empty),.address{margin-top:12px}
+#access button:disabled{opacity:.6}
 </style>
 </head>
 <body>
 <main>
 <h1>Создай мне <span>продукт</span></h1>
-<details style="margin-top:24px"><summary>Как получить ключ?</summary><div class="body"><p><a href="https://github.com/ilya-lapshow/create-product-mcp/issues/new?title=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0">Запросить доступ в Issues</a></p><p>В публичной заявке достаточно написать «Хочу доступ». Ключи, контакты и данные проекта оставьте для личной переписки. Владелец выдаёт индивидуальный ключ лично по согласованному с вами каналу.</p></div></details>
+<section id="access" aria-labelledby="access-heading">
+<h2 id="access-heading">Получить мой ключ</h2>
+<p>Персональная квота на 24 часа: 3 новых ответа на вопросы о продукте. Новый ключ можно получить один раз в 30 дней.</p>
+<form id="start">
+<label for="login">Ваш логин на GitHub</label>
+<input id="login" required maxlength="39" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Например, octocat">
+<button>Подготовить заявку</button>
+</form>
+<div id="pending" hidden>
+<p>Откройте заявку от имени <strong id="account"></strong> и нажмите Create. Текст уже заполнен. Оставьте эту вкладку открытой.</p>
+<a id="new-issue" target="_blank" rel="noopener noreferrer">Открыть заявку на GitHub ↗</a>
+<form id="claim">
+<label for="issue">Ссылка или номер созданной Issue</label>
+<input id="issue" required maxlength="220" spellcheck="false" autocomplete="off" placeholder="Например, 12">
+<p>Получите ключ в течение часа после создания Issue.</p>
+<button>Получить ключ</button>
+</form>
+<button id="restart" type="button">Начать другую заявку</button>
+</div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="result" hidden>
+<h3>Ваш персональный ключ</h3>
+<p>Скопируйте ключ перед закрытием или обновлением страницы.</p>
+<pre id="token"></pre>
+<button class="copy" type="button">Скопировать ключ</button><span class="status" role="status"></span>
+<p class="address">Адрес MCP</p>
+<pre>https://mcp.avtostudio.io/product/mcp</pre>
+<button class="copy" type="button">Скопировать адрес</button><span class="status" role="status"></span>
+</div>
+</section>
+
 <h2>Куда подключить MCP?</h2>
 <div class="clients">
 <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522workshop-product%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.avtostudio.io%252Fproduct%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522Authorization%2522%253A%2522Bearer%2520%2524%257Binput%253Aworkshop-product-key%257D%2522%257D%252C%2522inputs%2522%253A%255B%257B%2522id%2522%253A%2522workshop-product-key%2522%252C%2522type%2522%253A%2522promptString%2522%252C%2522description%2522%253A%2522Personal%2520MCP%2520key%253A%2520product%2522%252C%2522password%2522%253Atrue%257D%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
@@ -57,7 +96,7 @@ button{color:var(--accent);padding:8px 12px;border:1px solid #53637b;border-radi
 </div></details>
 <p style="font-size:.9rem">Для Cursor, Claude Code и Codex заранее задайте персональный ключ в переменной окружения <code style="overflow-wrap:anywhere">WORKSHOP_PRODUCT_TOKEN</code> и запустите клиент из этого окружения. VS Code запросит ключ при подключении.</p></main>
 <script>
-for (const button of document.querySelectorAll('button')) {
+for (const button of document.querySelectorAll('.body button, .copy')) {
   button.addEventListener('click', async () => {
     const source = button.previousElementSibling;
     const status = button.nextElementSibling;
@@ -74,6 +113,119 @@ for (const button of document.querySelectorAll('button')) {
     }
   });
 }
+const kind = 'product';
+const repo = 'ilya-lapshow/create-' + kind + '-mcp';
+const storageKey = 'mcp-claim-v1:' + kind;
+const byId = id => document.getElementById(id);
+const validLogin = value => /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(value) && !value.includes('--');
+const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+let pending;
+function clearPending() {
+  pending = null;
+  try { sessionStorage.removeItem(storageKey); } catch {}
+}
+async function showPending() {
+  const {login, secret} = pending;
+  const bytes = new TextEncoder().encode('mcp-claim-v1:' + kind + ':' + login + ':' + secret);
+  const digest = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+  const url = new URL('https://github.com/' + repo + '/issues/new');
+  url.searchParams.set('title', 'Запрос персонального доступа');
+  url.searchParams.set('body', 'MCP-CLAIM-V1 ' + digest);
+  byId('new-issue').href = url.href;
+  byId('account').textContent = login;
+  byId('start').hidden = true;
+  byId('pending').hidden = false;
+}
+byId('start').onsubmit = async event => {
+  event.preventDefault();
+  const login = byId('login').value.trim().toLowerCase();
+  if (!validLogin(login)) {
+    byId('feedback').textContent = 'Укажите логин GitHub без @ или ссылки.';
+    return;
+  }
+  const button = byId('start').querySelector('button');
+  button.disabled = true;
+  try {
+    pending = {login, secret:hex(crypto.getRandomValues(new Uint8Array(32)))};
+    try { sessionStorage.setItem(storageKey, JSON.stringify(pending)); } catch {}
+    await showPending();
+    byId('feedback').textContent = '';
+    byId('new-issue').focus();
+  } catch {
+    byId('feedback').textContent = 'Откройте страницу по HTTPS в браузере с поддержкой Web Crypto.';
+  } finally { button.disabled = false; }
+};
+byId('restart').onclick = () => {
+  clearPending();
+  byId('issue').value = '';
+  byId('new-issue').removeAttribute('href');
+  byId('pending').hidden = true;
+  byId('start').hidden = false;
+  byId('feedback').textContent = '';
+  byId('login').focus();
+};
+function issueNumber(value) {
+  let number = value.trim();
+  if (!/^#?[1-9]\d*$/.test(number)) {
+    try {
+      const url = new URL(number);
+      const prefix = '/' + repo + '/issues/';
+      if (url.origin !== 'https://github.com' || !url.pathname.startsWith(prefix)) return null;
+      number = url.pathname.slice(prefix.length).replace(/\/$/, '');
+    } catch { return null; }
+  }
+  if (!/^#?[1-9]\d*$/.test(number)) return null;
+  const result = Number(number.replace(/^#/, ''));
+  return Number.isSafeInteger(result) ? result : null;
+}
+const errors = {
+  invalid:'Проверьте логин и номер Issue.',
+  proof_invalid:'Проверьте, что Issue открыта в этом репозитории с вашего аккаунта и содержит строку из подготовленной заявки.',
+  cooldown:'Вы уже получали ключ. Между выдачами должно пройти 30 дней.',
+  rate_limited:'Слишком много попыток. Подождите и повторите запрос.',
+  capacity:'Свободных мест сейчас нет. Попробуйте позже.',
+  expired:'Срок заявки или выданного ключа истёк. Для новой заявки нажмите «Начать другую заявку».',
+  unavailable:'Сервис временно недоступен. Повторите запрос позже.'
+};
+byId('claim').onsubmit = async event => {
+  event.preventDefault();
+  const issue = issueNumber(byId('issue').value);
+  if (!issue) {
+    byId('feedback').textContent = 'Укажите номер Issue или ссылку на неё в репозитории ' + repo + '.';
+    return;
+  }
+  const button = byId('claim').querySelector('button');
+  if (button.disabled || !pending) return;
+  button.disabled = true;
+  byId('restart').disabled = true;
+  byId('feedback').textContent = 'Проверяем заявку…';
+  try {
+    const response = await fetch('https://mcp.avtostudio.io/access/v1/claim', {
+      method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store',
+      credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', signal:AbortSignal.timeout(25000),
+      body:JSON.stringify({kind,login:pending.login,secret:pending.secret,issue})
+    });
+    const data = await response.json();
+    if (!response.ok || typeof data.token !== 'string' || !data.token.length) {
+      byId('feedback').textContent = errors[data.error] || errors.unavailable;
+      return;
+    }
+    byId('token').textContent = data.token;
+    byId('result').hidden = false;
+    byId('pending').hidden = true;
+    byId('feedback').textContent = 'Ключ готов.';
+    clearPending();
+    byId('result').querySelector('button').focus();
+  } catch { byId('feedback').textContent = 'Ответ не получен. Проверьте соединение и повторите запрос с той же Issue.'; }
+  finally { button.disabled = false; byId('restart').disabled = false; }
+};
+try {
+  const saved = JSON.parse(sessionStorage.getItem(storageKey));
+  if (saved && validLogin(saved.login) && /^[a-f0-9]{64}$/.test(saved.secret)) {
+    pending = saved;
+    showPending().catch(clearPending);
+  }
+} catch { clearPending(); }
 </script>
 </body>
 </html>
