@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Создай мне продукт · Подключить MCP</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#8ff0cb;--ink:#f3f5ff;--muted:#c0c9df;--line:#3c4761}
+body{margin:0;background-color:#151b30;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background-image:linear-gradient(#a6b0d509 1px,transparent 1px),linear-gradient(90deg,#a6b0d509 1px,transparent 1px);background-size:32px 32px}
+main{width:min(100%,660px);padding:clamp(28px,6vh,70px) clamp(16px,5vw,36px);margin:auto}
+h1{font-size:clamp(39px,8vw,66px);margin:0;font-weight:780;line-height:1.04;letter-spacing:-.055em}
+h1 span{display:block;color:var(--accent)}
+h2{font-size:19px;letter-spacing:-.025em;margin:28px 0 12px}
+a,summary,button{font:inherit;color:inherit}
+.clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.clients a{background:var(--accent);border:1px solid var(--accent);color:#182438;text-decoration:none;padding:15px 16px;border-radius:14px;font-weight:720;display:flex;align-items:center;justify-content:space-between}
+.clients a:nth-child(2){background:#252d46;color:var(--ink);border-color:#63718c}
+a:hover,button:hover{filter:brightness(1.13)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details{margin:8px 0;border-radius:14px;background:#1e263e;border:1px solid var(--line)}
+summary{list-style:none;padding:15px 17px;cursor:pointer;font-weight:650;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--accent);font-size:19px}
+details[open] summary:after{content:"−"}
+.body{border-top:1px solid var(--line);padding:14px 16px 16px}
+p{margin:0 0 10px;color:var(--muted)}
+pre{margin:0 0 10px;background:#141a2b;color:#f6f7ff;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}
+button{color:var(--accent);padding:8px 12px;border:1px solid #53637b;border-radius:8px;background:#242d44;cursor:pointer;font-weight:630;font-size:14px}
+.status{color:var(--accent);font-size:14px;margin-left:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Создай мне <span>продукт</span></h1>
+<h2>Куда подключить MCP?</h2>
+<div class="clients">
+<a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522workshop-product%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.avtostudio.io%252Fproduct%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522Authorization%2522%253A%2522Bearer%2520%2524%257Binput%253Aworkshop-product-key%257D%2522%257D%252C%2522inputs%2522%253A%255B%257B%2522id%2522%253A%2522workshop-product-key%2522%252C%2522type%2522%253A%2522promptString%2522%252C%2522description%2522%253A%2522Personal%2520MCP%2520key%253A%2520product%2522%252C%2522password%2522%253Atrue%257D%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
+<a href="https://cursor.com/install-mcp?name=workshop-product&amp;config=eyJ1cmwiOiAiaHR0cHM6Ly9tY3AuYXZ0b3N0dWRpby5pby9wcm9kdWN0L21jcCIsICJoZWFkZXJzIjogeyJBdXRob3JpemF0aW9uIjogIkJlYXJlciAke2VudjpXT1JLU0hPUF9QUk9EVUNUX1RPS0VOfSJ9fQ%3D%3D">Cursor <span aria-hidden="true">↗</span></a>
+</div>
+<details><summary>Claude Code</summary><div class="body">
+<p>Выполните команду в терминале.</p>
+<pre>claude mcp add --transport http workshop-product https://mcp.avtostudio.io/product/mcp --header &#x27;Authorization: Bearer ${WORKSHOP_PRODUCT_TOKEN}&#x27;</pre>
+<button type="button">Скопировать команду</button><span class="status" role="status"></span>
+</div></details>
+<details><summary>Codex</summary><div class="body">
+<p>Выполните команду в терминале.</p>
+<pre>codex mcp add workshop-product --url https://mcp.avtostudio.io/product/mcp --bearer-token-env-var WORKSHOP_PRODUCT_TOKEN</pre>
+<button type="button">Скопировать команду</button><span class="status" role="status"></span>
+</div></details>
+<details><summary>Другой клиент</summary><div class="body">
+<p>Добавьте сервер с транспортом <strong>Streamable HTTP</strong>. Выберите авторизацию <strong>Bearer</strong> и введите персональный ключ в своём клиенте.</p>
+<pre>https://mcp.avtostudio.io/product/mcp</pre>
+<button type="button">Скопировать адрес</button><span class="status" role="status"></span>
+</div></details>
+<p style="font-size:.9rem">Для Cursor, Claude Code и Codex заранее задайте персональный ключ в переменной окружения <code style="overflow-wrap:anywhere">WORKSHOP_PRODUCT_TOKEN</code> и запустите клиент из этого окружения. VS Code запросит ключ при подключении.</p></main>
+<script>
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', async () => {
+    const source = button.previousElementSibling;
+    const status = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = 'Скопировано';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Текст выделен для копирования';
+    }
+  });
+}
+</script>
+</body>
+</html>
