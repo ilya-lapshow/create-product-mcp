@@ -2,10 +2,37 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Создай мне продукт · Подключить MCP</title>
-<style>:root{color-scheme:dark;--accent:#8ff0cb}*{box-sizing:border-box}body{margin:0;background:#151b30;color:#f6f7ff;font:17px/1.5 system-ui,sans-serif;background-image:linear-gradient(#a6b0d509 1px,transparent 1px),linear-gradient(90deg,#a6b0d509 1px,transparent 1px);background-size:32px 32px}main{max-width:680px;margin:clamp(35px,10vh,110px) auto;padding:0 24px}h1{font-size:clamp(42px,8vw,72px);line-height:1;letter-spacing:-.055em;margin:0 0 24px}h1 span{display:block;color:var(--accent)}p{max-width:48ch;color:#c5cee3}a{display:inline-block;margin:12px 0;padding:13px 20px;border-radius:12px;background:var(--accent);color:#182438;text-decoration:none;font-weight:720}a:focus-visible{outline:3px solid white;outline-offset:4px}small{display:block;color:#aab8d2}</style></head>
+<style>
+:root{color-scheme:dark;--accent:#8ff0cb;--ink:#f6f7ff;--dim:#c5cee3}*{box-sizing:border-box}
+body{margin:0;background:#151b30;color:var(--ink);font:17px/1.5 system-ui,sans-serif;background-image:linear-gradient(#a6b0d509 1px,transparent 1px),linear-gradient(90deg,#a6b0d509 1px,transparent 1px);background-size:32px 32px}
+main{max-width:760px;margin:clamp(34px,7vh,76px) auto;padding:0 clamp(18px,4vw,36px) 36px}
+h1{font-size:clamp(42px,8vw,72px);line-height:1;letter-spacing:-.055em;margin:0 0 20px}h1 span{display:block;color:var(--accent)}
+h2{font-size:clamp(22px,4vw,29px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}
+p,li,dd{color:var(--dim)}p{max-width:62ch}.lead{font-size:clamp(18px,3vw,22px);max-width:48ch}
+a{color:var(--accent)}a.cta{display:inline-block;margin:0 0 8px;padding:12px 19px;border-radius:12px;background:var(--accent);color:#182438;text-decoration:none;font-weight:720}
+a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:4px}small{display:block;color:#aab8d2}
+section{margin-top:32px;padding-top:24px;border-top:1px solid #8794b64d}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:0}
+dl div{padding:13px 15px;border:1px solid #8794b64d;border-radius:12px;background:#1a2138}dt{font-weight:680}dd{margin:4px 0 0}
+ol{padding-left:1.4em}li{margin:0 0 9px;padding-left:4px}details{margin-top:18px}summary{cursor:pointer;color:var(--accent);font-weight:640}code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:480px){dl{grid-template-columns:1fr}}
+</style></head>
 <body><main><h1>Создай мне <span>продукт</span></h1>
-<p>Войдите через GitHub и выберите приложение, в котором хотите работать.</p>
-<a href="https://mcp.avtostudio.io/access/v2/start?kind=product">Войти через GitHub ↗</a>
-<small>Доступ на 24 часа без ограничения числа ответов. Чтобы продолжить после этого срока, откройте эту же карточку, войдите в тот же аккаунт GitHub и укажите прежний идентификатор проекта.</small>
-<details><summary>Как продлить подключение в моём клиенте?</summary><p>Откройте настройки уже добавленного MCP-сервера в VS Code или Cursor и авторизуйтесь снова.</p><p>Для Codex выполните <code>codex mcp login workshop-product</code>.</p><p>Для Claude Code выполните <code>claude mcp login workshop-product</code>.</p></details>
+<p class="lead">Опишите задачу в чате. Проверьте прототип на своих данных и скачайте готовое приложение одним HTML-файлом.</p>
+<a class="cta" href="https://mcp.avtostudio.io/access/v2/start?kind=product">Войти через GitHub ↗</a>
+<small>Выберите MCP-клиент после входа. Доступ на 24 часа, число ответов не ограничено.</small>
+<section><h2>Что можно собрать</h2><dl>
+<div><dt>Калькулятор</dt><dd>Расчёт по вашим формулам с проверочным примером.</dd></div>
+<div><dt>Журнал</dt><dd>Записи с датами, текстом и числами. История сохраняется в браузере.</dd></div>
+<div><dt>Доска</dt><dd>Карточки с поиском и переносом между колонками.</dd></div>
+<div><dt>Календарь</dt><dd>События по дням, поиск и перенос на другую дату.</dd></div>
+</dl></section>
+<section><h2>Как получить файл</h2><ol>
+<li>В чате попросите показать условия доступа. Начните проект, сохраните его идентификатор и опишите пример того, что должно получиться.</li>
+<li>Прочитайте предложение и подтвердите его или попросите внести правку. Когда будет готов прототип, скачайте его и проверьте на своих данных.</li>
+<li>После согласования выпуска попросите клиента вызвать <code>product_download</code>, сохранить содержимое как <code>index.html</code> и сверить SHA-256. Откройте файл в браузере двойным щелчком.</li></ol>
+<p>Приложение работает локально. Его записи остаются в вашем браузере. Синхронизация между устройствами, внешние API и уведомления потребуют отдельной реализации.</p>
+</section>
+<details><summary>Как вернуться к проекту после 24 часов?</summary><p>Войдите через тот же аккаунт GitHub и назовите прежний идентификатор проекта. Для уже добавленного сервера в VS Code или Cursor снова пройдите авторизацию в настройках MCP.</p>
+<p>В Codex выполните <code>codex mcp login workshop-product</code>, в Claude Code - <code>claude mcp login workshop-product</code>.</p></details>
+<p><a href="https://github.com/ilya-lapshow/create-product-mcp#readme">Пример запроса и команды подключения ↗</a></p>
 </main></body></html>
